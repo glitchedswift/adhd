@@ -1,0 +1,16 @@
+{
+  "name": "focus-web-assets",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build tooling for Focus web assets (kokoro-js bundling)",
+  "scripts": {
+    "bundle:kokoro": "node scripts/bundle_kokoro.js",
+    "prebuild:web": "npm run bundle:kokoro"
+  },
+  "devDependencies": {
+    "esbuild": "^0.20.2"
+  },
+  "dependencies": {
+    "kokoro-js": "^1.1.0"
+  }
+}

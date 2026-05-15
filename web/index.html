@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Focus — ADHD-friendly reader with Bionic Reading and on-device TTS" />
+  <title>Focus</title>
+
+  <!--
+    Content-Security-Policy notes:
+    - worker-src 'self' allows the kokoro-worker.js Web Worker.
+    - wasm-unsafe-eval is required by the ONNX WASM runtime used by Kokoro.
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="
+          default-src 'self';
+          script-src 'self' 'wasm-unsafe-eval';
+          style-src 'self' 'unsafe-inline';
+          worker-src 'self' blob:;
+          connect-src 'self' https://huggingface.co https://cdn-lfs.huggingface.co;
+          img-src 'self' data: blob:;
+          media-src 'self' blob:;
+          frame-src *;
+        " />
+
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <style>
+    body {
+      margin: 0;
+      background-color: #ffffff;
+      overflow: hidden;
+    }
+    /* Shown while Flutter engine boots */
+    #loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: Georgia, serif;
+      font-size: 1.1rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">Loading Focus…</div>
+
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var loading = document.getElementById('loading');
+      if (loading) loading.remove();
+    });
+  </script>
+
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
